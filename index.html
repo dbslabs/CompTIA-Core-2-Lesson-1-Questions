@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassPulse Quiz - CompTIA Core 2 Lesson 1: Configuring Windows</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* High-visibility keyboard focus indicators for accessibility */
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid #4f46e5;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Skip to Main Content Link for Keyboard & Screen Reader Users -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-indigo-700 focus:text-white focus:font-bold focus:shadow-lg">
+        Skip to quiz content
+    </a>
+
+    <!-- Coordinated ARIA Live Regions for Screen Readers (120ms delayed updates) -->
+    <div id="sr-polite-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    <div id="sr-assertive-announcer" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+                    <i class="fa-solid fa-chalkboard-user text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">ClassPulse Quiz</h1>
+                    <p class="text-xs text-slate-500 truncate">CompTIA Core 2 • Lesson 1: Configuring Windows</p>
+                </div>
+            </div>
+
+            <!-- Live Score & Controls -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Live Score Pill -->
+                <div role="status" aria-label="Current Score" class="bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm font-semibold">
+                    <i class="fa-solid fa-star text-amber-500" aria-hidden="true"></i>
+                    <span class="text-slate-600 hidden md:inline">Score:</span>
+                    <span id="live-score" class="text-indigo-700 font-bold">0</span>
+                    <span class="text-slate-400">/</span>
+                    <span id="answered-count" class="text-slate-700">0</span>
+                </div>
+
+                <!-- Keyboard Shortcuts Help Toggle -->
+                <button id="toggle-shortcuts-btn" type="button" onclick="toggleShortcutsBanner()" aria-expanded="false" aria-controls="shortcuts-banner" title="Keyboard Shortcuts Help" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
+                    <i class="fa-solid fa-keyboard text-indigo-600" aria-hidden="true"></i>
+                    <span class="hidden xl:inline">Shortcuts</span>
+                </button>
+
+                <!-- Presentation Font Size Toggle -->
+                <button id="toggle-projector-btn" type="button" onclick="toggleProjectorMode()" aria-pressed="false" title="Toggle Large Projector Text" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
+                    <i class="fa-solid fa-tv text-indigo-600" aria-hidden="true"></i>
+                    <span class="hidden lg:inline">Projector Size</span>
+                </button>
+
+                <!-- Manage / Import Questions Button -->
+                <button id="open-manage-btn" type="button" onclick="openManageModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <span>Manage (<span id="header-total-q">10</span>)</span>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div role="progressbar" id="quiz-progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" class="w-full bg-slate-200 h-1.5">
+            <div id="progress-bar" class="bg-indigo-600 h-1.5 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+    </header>
+
+    <!-- Collapsible Keyboard Shortcuts Reference Bar -->
+    <div id="shortcuts-banner" class="hidden bg-indigo-950 text-indigo-100 border-b border-indigo-800 text-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span class="font-bold text-white uppercase tracking-wider"><i class="fa-solid fa-keyboard mr-1.5" aria-hidden="true"></i>Keyboard Controls:</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">A-D</kbd> or <kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">1-4</kbd> Select</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">↑/↓</kbd> Move Choice</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Enter</kbd> Check / Next</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Alt+N</kbd> Next</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Alt+P</kbd> Prev</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Alt+Q</kbd> Question</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Alt+E</kbd> Explanation</span>
+                <span><kbd class="px-1.5 py-0.5 bg-indigo-900 border border-indigo-700 rounded font-mono">Alt+S</kbd> Score</span>
+            </div>
+            <button type="button" onclick="toggleShortcutsBanner()" class="text-indigo-300 hover:text-white font-semibold underline">Hide</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Main Content Area -->
+    <main id="main-content" tabindex="-1" class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col outline-none">
+
+        <!-- Quiz Active View -->
+        <div id="quiz-view" class="flex flex-col gap-6">
+            
+            <!-- Question Toolbar: Counter, Jump Selector, Shuffle -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 sm:px-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span id="question-counter-badge" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm">
+                        Question 1 of 10
+                    </span>
+                    <span id="question-status-pill" class="hidden px-2.5 py-0.5 rounded-md text-xs font-semibold"></span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Jump to Question Dropdown -->
+                    <div class="flex items-center gap-2">
+                        <label for="jump-select" class="text-xs font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline">Jump to:</label>
+                        <select id="jump-select" onchange="jumpToQuestion(this.value)" aria-label="Jump to question" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-indigo-500 focus:border-indigo-500 px-3 py-1.5 font-medium cursor-pointer max-w-[200px] sm:max-w-[280px]">
+                            <option value="0">Q1</option>
+                        </select>
+                    </div>
+
+                    <!-- Shuffle Toggle -->
+                    <button type="button" onclick="shuffleQuestions()" title="Shuffle Question Order" aria-label="Shuffle question order" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition text-sm">
+                        <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <section aria-labelledby="question-text" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Question Prompt -->
+                <div class="p-6 sm:p-8 border-b border-slate-100">
+                    <h2 id="question-text" tabindex="-1" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed outline-none rounded-lg">
+                        Loading question...
+                    </h2>
+                </div>
+
+                <!-- Answer Choices Container (Accessible Radiogroup) -->
+                <div id="options-container" role="radiogroup" aria-labelledby="question-text" class="p-6 sm:p-8 flex flex-col gap-3.5 bg-slate-50/50">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Action Bar (Check Answer / Navigation) -->
+                <div class="p-4 sm:px-8 sm:py-5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button id="prev-btn" type="button" onclick="prevQuestion()" aria-label="Previous question (Alt+P)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Previous</span>
+                    </button>
+
+                    <div class="flex items-center gap-3 ml-auto">
+                        <!-- Check Answer Button -->
+                        <button id="check-btn" type="button" onclick="checkAnswer()" disabled class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                            <span>Check Answer</span>
+                        </button>
+
+                        <!-- Next / Finish Button -->
+                        <button id="next-btn" type="button" onclick="nextQuestion()" aria-label="Next question (Alt+N)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                            <span id="next-btn-text">Next</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feedback & Detailed Explanation Card (Hidden until checked) -->
+            <section id="feedback-card" tabindex="-1" aria-labelledby="feedback-title" class="hidden rounded-3xl border-2 overflow-hidden shadow-md transition-all duration-300 outline-none">
+                <!-- Result Banner -->
+                <div id="feedback-banner" class="px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div id="feedback-icon" class="w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold" aria-hidden="true"></div>
+                        <div>
+                            <h3 id="feedback-title" class="text-lg sm:text-xl font-extrabold tracking-tight">Correct!</h3>
+                            <p id="feedback-subtitle" class="text-sm font-medium opacity-90"></p>
+                        </div>
+                    </div>
+                    <span id="correct-letter-badge" class="px-3.5 py-1.5 rounded-xl font-bold text-sm uppercase tracking-wide">
+                        Answer: A
+                    </span>
+                </div>
+
+                <!-- Detailed Explanation Body -->
+                <div class="p-6 sm:p-8 bg-white">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-sm" aria-hidden="true"></i>
+                        <span>Detailed Explanation</span>
+                    </div>
+                    <div id="explanation-content" class="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+                        <!-- Paragraphs injected via JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Quiz Summary / End Screen (Hidden by default) -->
+        <section id="summary-view" tabindex="-1" aria-labelledby="summary-heading" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center max-w-2xl mx-auto w-full my-auto outline-none">
+            <div class="w-20 h-20 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-6 text-4xl shadow-inner" aria-hidden="true">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 id="summary-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Session Complete!</h2>
+            <p class="text-slate-500 mb-8">Here is how the class performed on CompTIA Core 2 Lesson 1: Configuring Windows.</p>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase text-slate-500 mb-1">Score</div>
+                    <div id="summary-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">0/0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Accuracy</div>
+                    <div id="summary-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0%</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase text-rose-700 mb-1">Missed</div>
+                    <div id="summary-missed" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="review-missed-btn" type="button" onclick="reviewMissedQuestions()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    <span>Review Missed Questions (R)</span>
+                </button>
+                <button type="button" onclick="restartQuiz(false)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    <span>Restart All Questions</span>
+                </button>
+                <button type="button" onclick="restartQuiz(true)" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+                    <span>Shuffle & Restart</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Manage & Import Questions Modal (Focus-Trapped Accessible Dialog) -->
+    <div id="manage-modal" role="dialog" aria-modal="true" aria-labelledby="manage-modal-title" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="manage-modal-panel" class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center" aria-hidden="true">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <h3 id="manage-modal-title" class="text-lg font-bold text-slate-900">Manage Classroom Question Bank</h3>
+                        <p class="text-xs text-slate-500">Auto-saved locally in your browser • Supports bulk import & JSON backup</p>
+                    </div>
+                </div>
+                <button id="close-modal-x-btn" type="button" onclick="closeManageModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Modal Navigation Tabs -->
+            <div role="tablist" aria-label="Question management tabs" class="flex border-b border-slate-200 px-6 bg-white gap-6 text-sm font-semibold">
+                <button type="button" role="tab" aria-selected="true" aria-controls="modal-tab-bulk" onclick="switchModalTab('bulk')" id="tab-btn-bulk" class="py-3.5 border-b-2 border-indigo-600 text-indigo-600 transition">
+                    <i class="fa-solid fa-file-import mr-1.5" aria-hidden="true"></i>Bulk Import (Text / JSON)
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="modal-tab-single" onclick="switchModalTab('single')" id="tab-btn-single" class="py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+                    <i class="fa-solid fa-plus-circle mr-1.5" aria-hidden="true"></i>Add Single Question
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="modal-tab-list" onclick="switchModalTab('list')" id="tab-btn-list" class="py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+                    <i class="fa-solid fa-list-ol mr-1.5" aria-hidden="true"></i>Question List (<span id="modal-q-count">10</span>)
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto flex-grow space-y-6">
+
+                <!-- TAB 1: BULK IMPORT -->
+                <div id="modal-tab-bulk" role="tabpanel" aria-labelledby="tab-btn-bulk" class="space-y-4">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-sm text-indigo-900">
+                        <div class="font-bold mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-indigo-600" aria-hidden="true"></i>
+                            <span>Smart Bulk Importer</span>
+                        </div>
+                        <p class="text-indigo-800/90 text-xs sm:text-sm leading-relaxed">
+                            Paste your questions below using our simple text format (separated by <code class="bg-white px-1.5 py-0.5 rounded font-mono text-xs border border-indigo-200">---</code>) OR paste a JSON array. Click <strong>"Load Format Template"</strong> to see an example.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="insertBulkTemplate()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                <i class="fa-solid fa-paste mr-1" aria-hidden="true"></i>Load Format Template
+                            </button>
+                            <label class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500">
+                                <i class="fa-solid fa-upload mr-1" aria-hidden="true"></i>Upload .JSON / .TXT File
+                                <input type="file" accept=".json,.txt" onchange="handleFileUpload(event)" class="sr-only">
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 font-medium">
+                                <input type="radio" name="importMode" value="append" checked class="text-indigo-600 focus:ring-indigo-500">
+                                <span>Append to existing</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 font-medium ml-2">
+                                <input type="radio" name="importMode" value="replace" class="text-indigo-600 focus:ring-indigo-500">
+                                <span>Replace all</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <label for="bulk-input-area" class="sr-only">Bulk question text or JSON</label>
+                    <textarea id="bulk-input-area" rows="10" placeholder="Paste your formatted questions or JSON array here..." class="w-full rounded-2xl border border-slate-300 p-4 text-sm font-mono focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50"></textarea>
+
+                    <div class="flex justify-end">
+                        <button type="button" onclick="processBulkImport()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
+                            <span>Import Questions</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ADD SINGLE QUESTION -->
+                <div id="modal-tab-single" role="tabpanel" aria-labelledby="tab-btn-single" class="hidden space-y-4">
+                    <div>
+                        <label for="single-q-text" class="block text-xs font-bold uppercase text-slate-500 mb-1">Question Prompt *</label>
+                        <textarea id="single-q-text" rows="2" placeholder="Enter your question here..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="single-opt-a" class="block text-xs font-bold uppercase text-slate-500 mb-1">Option A *</label>
+                            <input id="single-opt-a" type="text" placeholder="Choice A" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="single-opt-b" class="block text-xs font-bold uppercase text-slate-500 mb-1">Option B *</label>
+                            <input id="single-opt-b" type="text" placeholder="Choice B" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="single-opt-c" class="block text-xs font-bold uppercase text-slate-500 mb-1">Option C *</label>
+                            <input id="single-opt-c" type="text" placeholder="Choice C" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="single-opt-d" class="block text-xs font-bold uppercase text-slate-500 mb-1">Option D *</label>
+                            <input id="single-opt-d" type="text" placeholder="Choice D" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="single-correct" class="block text-xs font-bold uppercase text-slate-500 mb-1">Correct Answer *</label>
+                            <select id="single-correct" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-bold bg-white focus:ring-2 focus:ring-indigo-500">
+                                <option value="A">Option A</option>
+                                <option value="B">Option B</option>
+                                <option value="C">Option C</option>
+                                <option value="D">Option D</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="single-explanation" class="block text-xs font-bold uppercase text-slate-500 mb-1">Detailed Explanation (Supports multiple paragraphs)</label>
+                        <textarea id="single-explanation" rows="4" placeholder="Explain why the correct answer is right and why the other options are incorrect..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="button" onclick="addSingleQuestion()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            <span>Add Question to Bank</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: QUESTION LIST & BACKUP -->
+                <div id="modal-tab-list" role="tabpanel" aria-labelledby="tab-btn-list" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                        <span class="text-sm font-semibold text-slate-600">Manage saved questions or download a backup file:</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="exportQuestionsJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                                <span>Export Backup (.JSON)</span>
+                            </button>
+                            <button type="button" onclick="confirmResetSample()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                                <span>Reset to Default 10</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inline Reset Confirmation Banner -->
+                    <div id="reset-confirm-box" role="alert" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-sm text-rose-800 font-medium">Are you sure? This will restore the original 10 CompTIA Core 2 Lesson 1 questions.</span>
+                        <div class="flex items-center gap-2">
+                            <button id="confirm-reset-yes-btn" type="button" onclick="executeResetSample()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">Yes, Reset</button>
+                            <button type="button" onclick="cancelResetSample()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div id="question-list-container" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                        <!-- Question rows injected via JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-between items-center">
+                <span class="text-xs text-slate-500">Press <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-[11px]">Esc</kbd> to close this window.</span>
+                <button id="close-modal-done-btn" type="button" onclick="closeManageModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. PRELOADED 10 QUESTIONS (CompTIA Core 2 Lesson 1: Configuring Windows)
+        // ==========================================
+        const DEFAULT_QUESTIONS = [
+            {
+                id: 'c2-l1-q1',
+                question: "The receptionist at a record label company connects a phone to a computer so the songs already downloaded on the phone will play. Where does the receptionist set this up?",
+                options: {
+                    A: "Device settings",
+                    B: "NTUSER.DAT",
+                    C: "Ease of access",
+                    D: "Task view"
+                },
+                correct: "A",
+                explanation: `The device settings pages contain options for input devices (mice, keyboards, and touch), print/scan devices, and adding and managing other peripherals attached over Bluetooth or USB.
+
+Each user has a folder named after their user account. This subfolder contains NTUSER.DAT (registry data) plus subfolders for personal data files. It stores users' profile settings and data.
+
+The ease of access settings configures input and output options to best suit each user. For example, vision configures options for cursor indicators, high-contrast and color-filter modes, and the Magnifier zoom tool.
+
+Windows 10 also contains the Task View button. The middle part of the taskbar contains icons for apps that have an open window.`
+            },
+            {
+                id: 'c2-l1-q2',
+                question: "A new user requests that a few settings be configured to increase the comfortability while using a company computer. In particular, the user requests that the narration feature be enabled. Where does a support technician find this feature in the Ease of Access settings in Windows 10?",
+                options: {
+                    A: "Vision",
+                    B: "Hearing",
+                    C: "Interaction",
+                    D: "Audio"
+                },
+                correct: "A",
+                explanation: `The vision group in the Ease of Use settings in Windows 10 contains several settings that aid for vision-impaired individuals. These settings include display, magnifier, high contrast, and narrator.
+
+The hearing group in the Ease of Use settings in Windows 10 includes closed captioning and audio settings. The narrator feature is a Vision group feature that assists with on-screen text reading.
+
+The interaction group in the Ease of Use settings in Windows 10 allows for keyboard, mouse, and other input control enhancements. The audio feature is a setting found within the Hearing group. This setting allows for volume control capability.`
+            },
+            {
+                id: 'c2-l1-q3',
+                question: "A user is experimenting with the fast startup option to see if it really makes booting faster. What should they expect?",
+                options: {
+                    A: "The computer will restart faster.",
+                    B: "This only applies to computers with SSDs.",
+                    C: "The computer will boot faster after being shutdown.",
+                    D: "Apps will run in safe mode."
+                },
+                correct: "C",
+                explanation: `Fast startup allows the computer to boot faster after being shutdown, causing faster internal speeds of software and processes.
+
+Turning on fast start-up will help the computer boot faster after a shutdown, but restart is unaffected because the hibernation mode is turned off, and a full shutdown is completed during a restart.
+
+Fast startup does not only apply to solid state drives (SSDs), although if a user is using an SSD then this would be a really great way to help speed up both booting and normal operating system functions.
+
+Enabling fast startup does not run applications in safe mode.`
+            },
+            {
+                id: 'c2-l1-q4',
+                question: "A user wants to optimize their Windows 10-based computer. The user pokes around in the system settings applet on their computer. What can the user NOT configure in the system settings applet?",
+                options: {
+                    A: "Visual effects",
+                    B: "Paging",
+                    C: "File Explorer",
+                    D: "Power"
+                },
+                correct: "C",
+                explanation: `File management is a critical part of using a computer. File Explorer is not found on the systems setting applet but enables a user to open, copy, move, rename, view, and delete files and folders.
+
+System settings can control performance options to configure desktop visual effects for best appearance or best performance.
+
+System settings can also manually configure virtual memory (paging), and operation mode. This is done through advanced settings. Advanced settings also allow the configuration of startup and recovery options, environment variables, and user profiles.
+
+The system settings page in the settings app presents options for configuring input and output devices, power, remote desktop, notifications, and clipboard (data copying).`
+            },
+            {
+                id: 'c2-l1-q5',
+                question: "A technician assists a visually impaired person by making the text on their computer screen larger. Where can the technician configure this?",
+                options: {
+                    A: "Ease of access",
+                    B: "User accounts",
+                    C: "Privacy settings",
+                    D: "UAC settings"
+                },
+                correct: "A",
+                explanation: `The ease of access settings configures input and output options to best suit each user. Vision configures options for cursor indicators, high-contrast and color-filter modes, and the Magnifier zoom tool.
+
+The User Accounts applet in the Control Panel is the legacy interface. It cannot be used to add new accounts but does provide options for adjusting the account name and changing the account privilege level between an administrator and a standard user.
+
+Privacy settings govern what usage data Windows is permitted to collect and what device functions are enabled and for which apps. There are multiple settings toggles to determine what data collection and app permissions are allowed.
+
+The User Account Control (UAC) settings are controlled under the User Accounts applet.`
+            },
+            {
+                id: 'c2-l1-q6',
+                question: "A user is curious about the low-level data the system stored concerning their profile and wants to explore the file which contains it. In Windows, where does the user look?",
+                options: {
+                    A: "Molex",
+                    B: "NTUSER.DAT",
+                    C: "OneDrive",
+                    D: "File explorer"
+                },
+                correct: "B",
+                explanation: `Each user has a folder named after their user account. This subfolder contains NTUSER.DAT (registry data) plus subfolders for personal data files. It stores users' profile settings and data.
+
+While the SATA power connector is the best option for new devices, legacy components connect to the power supply unit (PSU) via a Molex connector.
+
+If users sign into the computer with a Microsoft account, this shows the files and folders saved to their cloud storage service on the internet.
+
+File Explorer is the application used to browse files within a Windows computer. While you can browse to the user profile file using File Explorer, it will not give you the low-level profile data the scenario discusses.`
+            },
+            {
+                id: 'c2-l1-q7',
+                question: "A user wants to experiment with virtualization by enabling Microsoft's virtualization solution. Where can the user go to enable this?",
+                options: {
+                    A: "Features",
+                    B: "Store apps",
+                    C: "WSL",
+                    D: "File Explorer"
+                },
+                correct: "A",
+                explanation: `Windows Features are components of the operating system that can be enabled or disabled. For example, the Hyper-V virtualization platform can be installed as an optional feature in supported Windows editions.
+
+Store apps are installed via the Microsoft Store. Store apps can be transferred between any Windows device where the user signs in with that Microsoft account.
+
+Windows Subsystem for Linux (WSL) allows the installation of a Linux distribution and the use of Linux applications.
+
+File Explorer would not be able to be used to install Hyper-V. The user would enable this through Windows Features.`
+            },
+            {
+                id: 'c2-l1-q8',
+                question: "An enthusiastic computer user wants to test out the new Windows 11 desktop. Which of the following has become more easily accessible using Windows 11?",
+                options: {
+                    A: "Multiple desktops",
+                    B: "Instant Search",
+                    C: "Task View",
+                    D: "Notification area"
+                },
+                correct: "A",
+                explanation: `Multiple desktops allow the user to set up different workspaces, such as one desktop that has windows for business apps open and another with windows and shortcuts for personal apps and games.
+
+In Windows 10, in addition to the Start button, the taskbar contains the Instant Search box. The Start menu is activated by selecting the Start button or by pressing the START or Windows logo key on the keyboard.
+
+Windows 10 also contains the Task View button. The middle part of the taskbar contains icons for apps that have an open window.
+
+Windows 10 also introduced the notification area. The notification area contains icons for background processes.`
+            },
+            {
+                id: 'c2-l1-q9',
+                question: "An administrator is configuring a user's computer and is currently utilizing the User Accounts applet in the Control Panel. What is the administrator doing?",
+                options: {
+                    A: "Viewing network status",
+                    B: "Adjusting privacy settings",
+                    C: "Checking printer access",
+                    D: "Changing UAC settings"
+                },
+                correct: "D",
+                explanation: `The administrator is changing the User Account Control (UAC) settings. UAC is a system to prevent unauthorized use of administrator privileges.
+
+Network status and tasks can be viewed within the Network and Sharing Center applet of the Control Panel.
+
+Privacy settings govern what usage data Windows is permitted to collect and what device functions are enabled and for which apps.
+
+Printer access is not done through the user account applet. This would be done through the Printer applet.`
+            },
+            {
+                id: 'c2-l1-q10',
+                question: "A security-conscious user limits what usage data Windows permits to collect. They also limit what device functions it enables and for which apps. Where does the user accomplish this?",
+                options: {
+                    A: "User accounts",
+                    B: "Instant Search",
+                    C: "Privacy settings",
+                    D: "VESA"
+                },
+                correct: "C",
+                explanation: `Privacy settings govern what usage data Windows is permitted to collect and what device functions are enabled and for which apps. There are multiple settings toggles to determine what data collection and app permissions are allowed.
+
+The User Accounts applet in the Control Panel is the legacy interface. It cannot be used to add new accounts but does provide options for adjusting the account name and changing the account privilege level between an administrator and a standard user.
+
+In Windows 10, in addition to the Start button, the taskbar contains the Instant Search box.
+
+DisplayPort was developed as a royalty-free standard by the Video Electronics Standards Association (VESA), which is an organization that represents PC graphics adapter and display technology companies.`
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        const STORAGE_KEY = 'classpulse_comptia_c2_l1_a11y_v1';
+        let questions = [];
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {}; // Map of questionId -> { selected: 'A', checked: true, isCorrect: true }
+        let projectorMode = false;
+        let lastFocusedBeforeModal = null;
+        let announceTimer = null;
+
+        // ==========================================
+        // 3. SCREEN READER ANNOUNCER & FOCUS UTILITIES
+        // ==========================================
+        function announceToScreenReader(message, priority = 'polite', delayMs = 120) {
+            if (!message) return;
+            clearTimeout(announceTimer);
+            const targetId = priority === 'assertive' ? 'sr-assertive-announcer' : 'sr-polite-announcer';
+            const el = document.getElementById(targetId);
+            if (!el) return;
+
+            // Clear first so identical repeated strings still trigger AT announcement
+            el.textContent = '';
+            announceTimer = setTimeout(() => {
+                el.textContent = message;
+            }, delayMs);
+        }
+
+        function focusWithoutScroll(element) {
+            if (!element || typeof element.focus !== 'function') return;
+            try {
+                element.focus({ preventScroll: true });
+            } catch (e) {
+                element.focus();
+            }
+        }
+
+        // ==========================================
+        // 4. INITIALIZATION & STORAGE
+        // ==========================================
+        function initApp() {
+            loadQuestionsFromStorage();
+            activeQuestions = [...questions];
+            renderQuiz({ focusTarget: 'none' });
+        }
+
+        function loadQuestionsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        questions = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to read from localStorage:", err);
+            }
+            questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+            saveQuestionsToStorage();
+        }
+
+        function saveQuestionsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+            } catch (err) {
+                showToast("Warning: Could not save to browser storage.", "error");
+            }
+            updateHeaderCounts();
+        }
+
+        function updateHeaderCounts() {
+            document.getElementById('header-total-q').textContent = questions.length;
+            document.getElementById('modal-q-count').textContent = questions.length;
+        }
+
+        // ==========================================
+        // 5. CORE QUIZ RENDERING & INTERACTION
+        // ==========================================
+        function renderQuiz(options = {}) {
+            const { focusTarget = 'none', announceMessage = '', announcePriority = 'polite' } = options;
+
+            updateHeaderCounts();
+            updateScoreUI();
+            populateJumpDropdown();
+
+            if (activeQuestions.length === 0) {
+                activeQuestions = [...questions];
+            }
+
+            const q = activeQuestions[currentIndex];
+            const state = userAnswers[q.id] || { selected: null, checked: false, isCorrect: false };
+
+            // Update Progress Bar & Counter
+            const total = activeQuestions.length;
+            const progressPct = ((currentIndex + 1) / total) * 100;
+            const progressBarEl = document.getElementById('progress-bar');
+            const progressContainerEl = document.getElementById('quiz-progressbar');
+            progressBarEl.style.width = `${progressPct}%`;
+            progressContainerEl.setAttribute('aria-valuemax', String(total));
+            progressContainerEl.setAttribute('aria-valuenow', String(currentIndex + 1));
+
+            document.getElementById('question-counter-badge').textContent = `Question ${currentIndex + 1} of ${total}`;
+            document.getElementById('jump-select').value = currentIndex;
+
+            // Update Status Pill (Answered / Unanswered)
+            const statusPill = document.getElementById('question-status-pill');
+            if (state.checked) {
+                statusPill.classList.remove('hidden');
+                if (state.isCorrect) {
+                    statusPill.className = "px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800";
+                    statusPill.innerHTML = '<i class="fa-solid fa-check mr-1" aria-hidden="true"></i>Answered Correctly';
+                } else {
+                    statusPill.className = "px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800";
+                    statusPill.innerHTML = '<i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Answered Incorrectly';
+                }
+            } else {
+                statusPill.classList.add('hidden');
+            }
+
+            // Render Question Prompt
+            const qTextEl = document.getElementById('question-text');
+            qTextEl.textContent = q.question;
+            qTextEl.className = projectorMode
+                ? "text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed outline-none rounded-lg"
+                : "text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed outline-none rounded-lg";
+
+            // Render Options (Accessible Radiogroup with Roving Tabindex)
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const availableLetters = ['A', 'B', 'C', 'D'].filter(l => Boolean(q.options[l]));
+            const tabbableLetter = state.selected && availableLetters.includes(state.selected)
+                ? state.selected
+                : (availableLetters[0] || 'A');
+
+            availableLetters.forEach(letter => {
+                const isSelected = state.selected === letter;
+                const isCorrectOption = q.correct === letter;
+
+                let btnClasses = "w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-start gap-4 group ";
+                let badgeClasses = "w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition-colors ";
+                let rightIconHtml = "";
+                let ariaStatusSuffix = "";
+
+                if (!state.checked) {
+                    btnClasses += "cursor-pointer ";
+                    if (isSelected) {
+                        btnClasses += "border-indigo-600 bg-indigo-50/80 shadow-sm";
+                        badgeClasses += "bg-indigo-600 text-white";
+                    } else {
+                        btnClasses += "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50";
+                        badgeClasses += "bg-slate-100 text-slate-700 group-hover:bg-indigo-100 group-hover:text-indigo-700";
+                    }
+                } else {
+                    btnClasses += "cursor-default ";
+                    if (isCorrectOption) {
+                        btnClasses += "border-emerald-500 bg-emerald-50/90 shadow-sm";
+                        badgeClasses += "bg-emerald-600 text-white";
+                        rightIconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-xl ml-auto self-center shrink-0" aria-hidden="true"></i>';
+                        ariaStatusSuffix = " — Correct answer";
+                    } else if (isSelected && !isCorrectOption) {
+                        btnClasses += "border-rose-500 bg-rose-50/90";
+                        badgeClasses += "bg-rose-600 text-white";
+                        rightIconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 text-xl ml-auto self-center shrink-0" aria-hidden="true"></i>';
+                        ariaStatusSuffix = " — Incorrect selection";
+                    } else {
+                        btnClasses += "border-slate-200 bg-white opacity-60";
+                        badgeClasses += "bg-slate-100 text-slate-500";
+                    }
+                }
+
+                const textSizeClass = projectorMode ? "text-lg sm:text-xl" : "text-base sm:text-lg";
+
+                const optionBtn = document.createElement('button');
+                optionBtn.type = 'button';
+                optionBtn.id = `option-radio-${letter}`;
+                optionBtn.setAttribute('role', 'radio');
+                optionBtn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                optionBtn.setAttribute('aria-label', `Option ${letter}: ${q.options[letter]}${ariaStatusSuffix}`);
+                optionBtn.setAttribute('data-letter', letter);
+                optionBtn.tabIndex = (letter === tabbableLetter) ? 0 : -1;
+                optionBtn.className = btnClasses;
+
+                if (state.checked) {
+                    optionBtn.setAttribute('aria-disabled', 'true');
+                }
+
+                optionBtn.onclick = () => {
+                    if (!state.checked) {
+                        selectOption(letter, true);
+                    }
+                };
+
+                optionBtn.onkeydown = (e) => handleRadioGroupKeydown(e, letter, availableLetters, state.checked);
+
+                optionBtn.innerHTML = `
+                    <span class="${badgeClasses}" aria-hidden="true">${letter}</span>
+                    <span class="${textSizeClass} font-medium text-slate-800 leading-snug pt-1">${escapeHTML(q.options[letter])}</span>
+                    ${rightIconHtml}
+                `;
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Navigation & Check Buttons
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const checkBtn = document.getElementById('check-btn');
+            checkBtn.disabled = !state.selected || state.checked;
+            checkBtn.classList.toggle('hidden', state.checked);
+
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentIndex === total - 1) {
+                nextBtnText.textContent = "Finish & Summary";
+            } else {
+                nextBtnText.textContent = "Next Question";
+            }
+
+            // Render Feedback & Detailed Explanation Card
+            renderFeedbackCard(q, state);
+
+            // Coordinated Non-Scrolling Focus Management
+            if (focusTarget === 'question') {
+                focusWithoutScroll(qTextEl);
+            } else if (focusTarget === 'feedback') {
+                const feedbackEl = document.getElementById('feedback-card');
+                if (feedbackEl && !feedbackEl.classList.contains('hidden')) {
+                    focusWithoutScroll(feedbackEl);
+                }
+            } else if (focusTarget && focusTarget.startsWith('option-')) {
+                const optEl = document.getElementById(focusTarget);
+                if (optEl) focusWithoutScroll(optEl);
+            }
+
+            // Coordinated 120ms Delayed Screen Reader Announcement
+            if (announceMessage) {
+                announceToScreenReader(announceMessage, announcePriority, 120);
+            }
+        }
+
+        function handleRadioGroupKeydown(e, currentLetter, availableLetters, isChecked) {
+            const idx = availableLetters.indexOf(currentLetter);
+            if (idx === -1) return;
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const nextLetter = availableLetters[(idx + 1) % availableLetters.length];
+                if (!isChecked) {
+                    selectOption(nextLetter, true);
+                } else {
+                    const nextEl = document.getElementById(`option-radio-${nextLetter}`);
+                    if (nextEl) focusWithoutScroll(nextEl);
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prevLetter = availableLetters[(idx - 1 + availableLetters.length) % availableLetters.length];
+                if (!isChecked) {
+                    selectOption(prevLetter, true);
+                } else {
+                    const prevEl = document.getElementById(`option-radio-${prevLetter}`);
+                    if (prevEl) focusWithoutScroll(prevEl);
+                }
+            } else if (e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                if (!isChecked) {
+                    selectOption(currentLetter, true);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!isChecked) {
+                    const q = activeQuestions[currentIndex];
+                    const st = userAnswers[q.id];
+                    if (!st || st.selected !== currentLetter) {
+                        selectOption(currentLetter, true);
+                    } else {
+                        checkAnswer();
+                    }
+                } else {
+                    nextQuestion();
+                }
+            }
+        }
+
+        function selectOption(letter, keepFocusOnOption = false) {
+            const q = activeQuestions[currentIndex];
+            const current = userAnswers[q.id];
+            if (current && current.checked) return;
+            if (!q.options[letter]) return;
+
+            userAnswers[q.id] = {
+                selected: letter,
+                checked: false,
+                isCorrect: false
+            };
+
+            renderQuiz({
+                focusTarget: keepFocusOnOption ? `option-radio-${letter}` : 'none',
+                announceMessage: `Selected Option ${letter}: ${q.options[letter]}. Press Enter or Check Answer to submit.`,
+                announcePriority: 'polite'
+            });
+        }
+
+        function checkAnswer() {
+            const q = activeQuestions[currentIndex];
+            const current = userAnswers[q.id];
+            if (!current || !current.selected || current.checked) return;
+
+            const isCorrect = current.selected === q.correct;
+            userAnswers[q.id] = {
+                selected: current.selected,
+                checked: true,
+                isCorrect: isCorrect
+            };
+
+            const firstParagraph = (q.explanation || '').trim().split(/\n\s*\n/)[0] || '';
+            const statusText = isCorrect
+                ? `Correct! Option ${q.correct} is right. ${firstParagraph}`
+                : `Incorrect. You selected Option ${current.selected}. The correct answer is Option ${q.correct}: ${q.options[q.correct]}. ${firstParagraph}`;
+
+            renderQuiz({
+                focusTarget: 'feedback',
+                announceMessage: statusText,
+                announcePriority: 'assertive'
+            });
+
+            // Smooth scroll feedback card into view on smaller viewports if needed
+            setTimeout(() => {
+                const feedbackEl = document.getElementById('feedback-card');
+                if (feedbackEl && !feedbackEl.classList.contains('hidden')) {
+                    feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 80);
+        }
+
+        function renderFeedbackCard(q, state) {
+            const card = document.getElementById('feedback-card');
+            if (!state.checked) {
+                card.classList.add('hidden');
+                return;
+            }
+
+            card.classList.remove('hidden');
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const subtitle = document.getElementById('feedback-subtitle');
+            const badge = document.getElementById('correct-letter-badge');
+
+            if (state.isCorrect) {
+                card.className = "rounded-3xl border-2 border-emerald-500 overflow-hidden shadow-md transition-all duration-300 outline-none";
+                banner.className = "px-6 py-4 bg-emerald-600 text-white flex flex-wrap items-center justify-between gap-2";
+                icon.className = "w-9 h-9 rounded-full bg-white text-emerald-600 flex items-center justify-center text-lg font-bold";
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                title.textContent = "Correct!";
+                subtitle.textContent = "Great job! You selected the right answer.";
+                badge.className = "px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white font-bold text-sm uppercase tracking-wide";
+            } else {
+                card.className = "rounded-3xl border-2 border-rose-500 overflow-hidden shadow-md transition-all duration-300 outline-none";
+                banner.className = "px-6 py-4 bg-rose-600 text-white flex flex-wrap items-center justify-between gap-2";
+                icon.className = "w-9 h-9 rounded-full bg-white text-rose-600 flex items-center justify-center text-lg font-bold";
+                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                title.textContent = "Incorrect!";
+                subtitle.textContent = `You selected Option ${state.selected}. Review the breakdown below.`;
+                badge.className = "px-3.5 py-1.5 rounded-xl bg-rose-700 text-white font-bold text-sm uppercase tracking-wide";
+            }
+
+            badge.textContent = `Correct Answer: ${q.correct}`;
+
+            // Format multi-paragraph explanation cleanly
+            const expContainer = document.getElementById('explanation-content');
+            expContainer.innerHTML = '';
+            const explanationText = (q.explanation || "No explanation provided for this question.").trim();
+            const paragraphs = explanationText.split(/\n\s*\n/);
+
+            const textSize = projectorMode ? "text-lg sm:text-xl" : "text-base sm:text-lg";
+            paragraphs.forEach((para, idx) => {
+                const p = document.createElement('p');
+                p.className = `${textSize} leading-relaxed ${idx === 0 ? 'font-medium text-slate-900 bg-slate-50 p-4 rounded-2xl border border-slate-200/80' : 'text-slate-700 pl-2 border-l-2 border-slate-200'}`;
+                p.textContent = para.trim();
+                expContainer.appendChild(p);
+            });
+        }
+
+        function getScoreStats() {
+            let correctCount = 0;
+            let checkedCount = 0;
+
+            activeQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans && ans.checked) {
+                    checkedCount++;
+                    if (ans.isCorrect) correctCount++;
+                }
+            });
+
+            return { correctCount, checkedCount, total: activeQuestions.length };
+        }
+
+        function updateScoreUI() {
+            const { correctCount, checkedCount } = getScoreStats();
+            document.getElementById('live-score').textContent = correctCount;
+            document.getElementById('answered-count').textContent = checkedCount;
+        }
+
+        // ==========================================
+        // 6. NAVIGATION, SHUFFLE & SUMMARY SCREEN
+        // ==========================================
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                const q = activeQuestions[currentIndex];
+                renderQuiz({
+                    focusTarget: 'question',
+                    announceMessage: `Question ${currentIndex + 1} of ${activeQuestions.length}: ${q.question}`,
+                    announcePriority: 'polite'
+                });
+            } else {
+                announceToScreenReader("Already at the first question.", "polite");
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                const q = activeQuestions[currentIndex];
+                renderQuiz({
+                    focusTarget: 'question',
+                    announceMessage: `Question ${currentIndex + 1} of ${activeQuestions.length}: ${q.question}`,
+                    announcePriority: 'polite'
+                });
+            } else {
+                showSummaryScreen();
+            }
+        }
+
+        function jumpToQuestion(indexStr) {
+            const idx = parseInt(indexStr, 10);
+            if (!isNaN(idx) && idx >= 0 && idx < activeQuestions.length) {
+                currentIndex = idx;
+                const q = activeQuestions[currentIndex];
+                renderQuiz({
+                    focusTarget: 'question',
+                    announceMessage: `Jumped to Question ${currentIndex + 1} of ${activeQuestions.length}: ${q.question}`,
+                    announcePriority: 'polite'
+                });
+            }
+        }
+
+        function populateJumpDropdown() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '';
+            activeQuestions.forEach((q, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                const ans = userAnswers[q.id];
+                let statusMark = '';
+                if (ans && ans.checked) {
+                    statusMark = ans.isCorrect ? ' ✓' : ' ✗';
+                }
+                const shortTitle = q.question.length > 36 ? q.question.substring(0, 36) + '...' : q.question;
+                opt.textContent = `Q${idx + 1}${statusMark} — ${shortTitle}`;
+                select.appendChild(opt);
+            });
+            select.value = currentIndex;
+        }
+
+        function shuffleQuestions() {
+            for (let i = activeQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+            }
+            currentIndex = 0;
+            const q = activeQuestions[0];
+            renderQuiz({
+                focusTarget: 'question',
+                announceMessage: `Questions shuffled. Question 1 of ${activeQuestions.length}: ${q.question}`,
+                announcePriority: 'polite'
+            });
+            showToast("Questions shuffled!", "info");
+        }
+
+        function toggleProjectorMode() {
+            projectorMode = !projectorMode;
+            const btn = document.getElementById('toggle-projector-btn');
+            btn.setAttribute('aria-pressed', projectorMode ? 'true' : 'false');
+            if (projectorMode) {
+                btn.classList.add('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+                showToast("Projector Large Text: ON", "info");
+                announceToScreenReader("Projector large text mode enabled.", "polite");
+            } else {
+                btn.classList.remove('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+                showToast("Projector Large Text: OFF", "info");
+                announceToScreenReader("Projector large text mode disabled.", "polite");
+            }
+            renderQuiz({ focusTarget: 'none' });
+        }
+
+        function toggleShortcutsBanner() {
+            const banner = document.getElementById('shortcuts-banner');
+            const btn = document.getElementById('toggle-shortcuts-btn');
+            const isHidden = banner.classList.contains('hidden');
+            if (isHidden) {
+                banner.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.classList.add('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+                announceToScreenReader("Keyboard shortcuts bar shown.", "polite");
+            } else {
+                banner.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.classList.remove('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+                announceToScreenReader("Keyboard shortcuts bar hidden.", "polite");
+            }
+        }
+
+        function showSummaryScreen() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            const summaryView = document.getElementById('summary-view');
+            summaryView.classList.remove('hidden');
+
+            let correct = 0;
+            let missed = 0;
+            const total = activeQuestions.length;
+
+            activeQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans && ans.checked && ans.isCorrect) {
+                    correct++;
+                } else {
+                    missed++;
+                }
+            });
+
+            const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            document.getElementById('summary-score').textContent = `${correct}/${total}`;
+            document.getElementById('summary-percent').textContent = `${percent}%`;
+            document.getElementById('summary-missed').textContent = missed;
+
+            const reviewBtn = document.getElementById('review-missed-btn');
+            if (missed === 0) {
+                reviewBtn.classList.add('hidden');
+            } else {
+                reviewBtn.classList.remove('hidden');
+            }
+
+            focusWithoutScroll(summaryView);
+            const summaryMsg = missed > 0
+                ? `Session complete! Score: ${correct} out of ${total}, ${percent} percent accuracy, ${missed} missed. Press R to review missed questions.`
+                : `Session complete! Perfect score: ${correct} out of ${total}, 100 percent accuracy!`;
+            announceToScreenReader(summaryMsg, 'polite', 120);
+        }
+
+        function reviewMissedQuestions() {
+            const missedList = activeQuestions.filter(q => {
+                const ans = userAnswers[q.id];
+                return !(ans && ans.checked && ans.isCorrect);
+            });
+
+            if (missedList.length === 0) {
+                announceToScreenReader("No missed questions to review.", "polite");
+                return;
+            }
+
+            missedList.forEach(q => {
+                delete userAnswers[q.id];
+            });
+
+            activeQuestions = missedList;
+            currentIndex = 0;
+
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+
+            const firstMissed = activeQuestions[0];
+            renderQuiz({
+                focusTarget: 'question',
+                announceMessage: `Reviewing ${missedList.length} missed questions. Question 1 of ${missedList.length}: ${firstMissed.question}`,
+                announcePriority: 'polite'
+            });
+            showToast(`Reviewing ${missedList.length} missed question(s).`, "info");
+        }
+
+        function restartQuiz(shouldShuffle) {
+            userAnswers = {};
+            activeQuestions = [...questions];
+            if (shouldShuffle) {
+                for (let i = activeQuestions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+                }
+            }
+            currentIndex = 0;
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+
+            const firstQ = activeQuestions[0];
+            renderQuiz({
+                focusTarget: 'question',
+                announceMessage: `${shouldShuffle ? 'Shuffled and restarted' : 'Restarted'} quiz. Question 1 of ${activeQuestions.length}: ${firstQ.question}`,
+                announcePriority: 'polite'
+            });
+        }
+
+        // ==========================================
+        // 7. GLOBAL KEYBOARD SHORTCUTS & MODAL FOCUS TRAP
+        // ==========================================
+        function isModalOpen() {
+            const modal = document.getElementById('manage-modal');
+            return modal && !modal.classList.contains('hidden');
+        }
+
+        function isSummaryVisible() {
+            const summary = document.getElementById('summary-view');
+            return summary && !summary.classList.contains('hidden');
+        }
+
+        document.addEventListener('keydown', function (e) {
+            // 1. Handle Modal Escape & Focus Trap when modal is open
+            if (isModalOpen()) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeManageModal();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    trapModalFocus(e);
+                }
+                return;
+            }
+
+            // Ignore shortcuts if user is typing in an input, textarea, or select
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            const isFormControl = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+
+            // Alt-based navigation & inspection shortcuts (work anywhere outside modal)
+            if (e.altKey && !e.ctrlKey && !e.metaKey) {
+                const keyLower = e.key.toLowerCase();
+                if (keyLower === 'n') {
+                    e.preventDefault();
+                    if (!isSummaryVisible()) nextQuestion();
+                    return;
+                }
+                if (keyLower === 'p') {
+                    e.preventDefault();
+                    if (!isSummaryVisible()) prevQuestion();
+                    return;
+                }
+                if (keyLower === 'q') {
+                    e.preventDefault();
+                    if (!isSummaryVisible()) {
+                        const qEl = document.getElementById('question-text');
+                        focusWithoutScroll(qEl);
+                        announceToScreenReader(`Question ${currentIndex + 1} of ${activeQuestions.length}: ${qEl.textContent}`, 'polite', 120);
+                    }
+                    return;
+                }
+                if (keyLower === 'e') {
+                    e.preventDefault();
+                    if (!isSummaryVisible()) {
+                        const feedbackEl = document.getElementById('feedback-card');
+                        if (feedbackEl && !feedbackEl.classList.contains('hidden')) {
+                            focusWithoutScroll(feedbackEl);
+                            const q = activeQuestions[currentIndex];
+                            announceToScreenReader(`Explanation for Question ${currentIndex + 1}: ${q.explanation}`, 'polite', 120);
+                        } else {
+                            announceToScreenReader("Check your answer first to view the explanation.", "polite", 120);
+                        }
+                    }
+                    return;
+                }
+                if (keyLower === 's') {
+                    e.preventDefault();
+                    const { correctCount, checkedCount, total } = getScoreStats();
+                    announceToScreenReader(`Current score: ${correctCount} correct out of ${checkedCount} answered, ${total} total questions.`, 'polite', 120);
+                    return;
+                }
+            }
+
+            // Summary screen shortcut: 'R' to Review Missed Questions
+            if (isSummaryVisible() && !isFormControl && !e.altKey && !e.ctrlKey && !e.metaKey) {
+                if (e.key.toLowerCase() === 'r') {
+                    const reviewBtn = document.getElementById('review-missed-btn');
+                    if (reviewBtn && !reviewBtn.classList.contains('hidden')) {
+                        e.preventDefault();
+                        reviewMissedQuestions();
+                    }
+                }
+                return;
+            }
+
+            // Active Quiz View single-key shortcuts (when not focused in a form field)
+            if (!isSummaryVisible() && !isFormControl && !e.altKey && !e.ctrlKey && !e.metaKey) {
+                const keyUpper = e.key.toUpperCase();
+                const letterMap = {
+                    'A': 'A', '1': 'A',
+                    'B': 'B', '2': 'B',
+                    'C': 'C', '3': 'C',
+                    'D': 'D', '4': 'D'
+                };
+
+                if (letterMap[keyUpper]) {
+                    const targetLetter = letterMap[keyUpper];
+                    const q = activeQuestions[currentIndex];
+                    const st = userAnswers[q.id];
+                    if (q && q.options[targetLetter] && !(st && st.checked)) {
+                        e.preventDefault();
+                        selectOption(targetLetter, true);
+                    }
+                    return;
+                }
+
+                // 'E' shortcut to read/focus explanation once answered
+                if (keyUpper === 'E') {
+                    const feedbackEl = document.getElementById('feedback-card');
+                    if (feedbackEl && !feedbackEl.classList.contains('hidden')) {
+                        e.preventDefault();
+                        focusWithoutScroll(feedbackEl);
+                        const q = activeQuestions[currentIndex];
+                        announceToScreenReader(`Explanation: ${q.explanation}`, 'polite', 120);
+                    }
+                    return;
+                }
+
+                // Enter key when focus is not already on a button/radio (buttons handle their own Enter)
+                if (e.key === 'Enter' && tag !== 'BUTTON') {
+                    e.preventDefault();
+                    const q = activeQuestions[currentIndex];
+                    const st = userAnswers[q.id];
+                    if (st && st.selected && !st.checked) {
+                        checkAnswer();
+                    } else if (st && st.checked) {
+                        nextQuestion();
+                    }
+                }
+            }
+        });
+
+        function getModalFocusableElements() {
+            const modalPanel = document.getElementById('manage-modal-panel');
+            if (!modalPanel) return [];
+            const selectors = [
+                'button:not([disabled])',
+                '[href]',
+                'input:not([disabled]):not([type="hidden"])',
+                'select:not([disabled])',
+                'textarea:not([disabled])',
+                '[tabindex]:not([tabindex="-1"])'
+            ];
+            return Array.from(modalPanel.querySelectorAll(selectors.join(','))).filter(el => {
+                return el.offsetParent !== null || el.classList.contains('sr-only');
+            });
+        }
+
+        function trapModalFocus(e) {
+            const focusables = getModalFocusableElements();
+            if (focusables.length === 0) return;
+
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (e.shiftKey) {
+                if (document.activeElement === first || !document.getElementById('manage-modal-panel').contains(document.activeElement)) {
+                    e.preventDefault();
+                    focusWithoutScroll(last);
+                }
+            } else {
+                if (document.activeElement === last || !document.getElementById('manage-modal-panel').contains(document.activeElement)) {
+                    e.preventDefault();
+                    focusWithoutScroll(first);
+                }
+            }
+        }
+
+        // ==========================================
+        // 8. MANAGE / BULK IMPORT MODAL LOGIC
+        // ==========================================
+        function openManageModal() {
+            lastFocusedBeforeModal = document.activeElement;
+            const modal = document.getElementById('manage-modal');
+            modal.classList.remove('hidden');
+            renderQuestionListInModal();
+            const closeBtn = document.getElementById('close-modal-x-btn');
+            focusWithoutScroll(closeBtn);
+            announceToScreenReader("Manage Classroom Question Bank dialog opened.", "polite", 120);
+        }
+
+        function closeManageModal() {
+            document.getElementById('manage-modal').classList.add('hidden');
+            cancelResetSample();
+            if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+                focusWithoutScroll(lastFocusedBeforeModal);
+            } else {
+                focusWithoutScroll(document.getElementById('open-manage-btn'));
+            }
+            announceToScreenReader("Manage Question Bank dialog closed.", "polite", 120);
+        }
+
+        function switchModalTab(tabName) {
+            ['bulk', 'single', 'list'].forEach(name => {
+                const tabEl = document.getElementById(`modal-tab-${name}`);
+                const btnEl = document.getElementById(`tab-btn-${name}`);
+                if (name === tabName) {
+                    tabEl.classList.remove('hidden');
+                    btnEl.setAttribute('aria-selected', 'true');
+                    btnEl.className = "py-3.5 border-b-2 border-indigo-600 text-indigo-600 transition";
+                } else {
+                    tabEl.classList.add('hidden');
+                    btnEl.setAttribute('aria-selected', 'false');
+                    btnEl.className = "py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition";
+                }
+            });
+            if (tabName === 'list') {
+                renderQuestionListInModal();
+            }
+        }
+
+        function insertBulkTemplate() {
+            const template = `Q: Which Windows utility is used to view and manage system services?
+A: Device Manager
+B: Services (services.msc)
+C: Disk Management
+D: Event Viewer
+Answer: B
+Explanation: Services (services.msc) allows administrators to start, stop, pause, and configure startup types for Windows background services.
+
+Device Manager is used to manage hardware drivers and devices.
+
+Disk Management partitions and formats storage drives.`;
+            document.getElementById('bulk-input-area').value = template;
+            announceToScreenReader("Sample format template inserted into bulk import field.", "polite", 120);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('bulk-input-area').value = e.target.result;
+                showToast(`Loaded "${file.name}". Click Import Questions to apply.`, "info");
+                announceToScreenReader(`Loaded file ${file.name}. Activate Import Questions to apply.`, "polite", 120);
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function processBulkImport() {
+            const rawText = document.getElementById('bulk-input-area').value.trim();
+            if (!rawText) {
+                showToast("Please paste questions or load a template first.", "error");
+                announceToScreenReader("Please paste questions or load a template first.", "assertive", 120);
+                return;
+            }
+
+            let imported = [];
+
+            // 1. Try parsing as JSON first
+            if (rawText.startsWith('[') || rawText.startsWith('{')) {
+                try {
+                    const parsed = JSON.parse(rawText);
+                    const arr = Array.isArray(parsed) ? parsed : [parsed];
+                    arr.forEach((item, idx) => {
+                        if (item.question && item.options && item.correct) {
+                            imported.push({
+                                id: item.id || `q-${Date.now()}-${idx}`,
+                                question: String(item.question).trim(),
+                                options: {
+                                    A: String(item.options.A || '').trim(),
+                                    B: String(item.options.B || '').trim(),
+                                    C: String(item.options.C || '').trim(),
+                                    D: String(item.options.D || '').trim(),
+                                },
+                                correct: String(item.correct).trim().toUpperCase().charAt(0),
+                                explanation: String(item.explanation || '').trim()
+                            });
+                        }
+                    });
+                } catch (e) {
+                    showToast("Invalid JSON format. Check brackets and quotes.", "error");
+                    announceToScreenReader("Invalid JSON format. Check brackets and quotes.", "assertive", 120);
+                    return;
+                }
+            } else {
+                // 2. Parse structured text blocks separated by ---
+                const blocks = rawText.split(/\n-{3,}\n/);
+                blocks.forEach((block, idx) => {
+                    const lines = block.trim().split('\n');
+                    let qText = '';
+                    let optA = '', optB = '', optC = '', optD = '';
+                    let correct = '';
+                    let expLines = [];
+                    let inExplanation = false;
+
+                    lines.forEach(line => {
+                        const trimmed = line.trim();
+                        if (inExplanation) {
+                            expLines.push(line);
+                        } else if (/^(Q:|Question:|\d+[\.\)])\s*/i.test(trimmed) && !qText) {
+                            qText = trimmed.replace(/^(Q:|Question:|\d+[\.\)])\s*/i, '').trim();
+                        } else if (/^A[\.\):]\s*/i.test(trimmed)) {
+                            optA = trimmed.replace(/^A[\.\):]\s*/i, '').trim();
+                        } else if (/^B[\.\):]\s*/i.test(trimmed)) {
+                            optB = trimmed.replace(/^B[\.\):]\s*/i, '').trim();
+                        } else if (/^C[\.\):]\s*/i.test(trimmed)) {
+                            optC = trimmed.replace(/^C[\.\):]\s*/i, '').trim();
+                        } else if (/^D[\.\):]\s*/i.test(trimmed)) {
+                            optD = trimmed.replace(/^D[\.\):]\s*/i, '').trim();
+                        } else if (/^(Answer|Correct):\s*/i.test(trimmed)) {
+                            correct = trimmed.replace(/^(Answer|Correct):\s*/i, '').trim().toUpperCase().charAt(0);
+                        } else if (/^Explanation:\s*/i.test(trimmed)) {
+                            inExplanation = true;
+                            const firstExp = trimmed.replace(/^Explanation:\s*/i, '').trim();
+                            if (firstExp) expLines.push(firstExp);
+                        } else if (!qText && trimmed.length > 0) {
+                            qText = trimmed;
+                        }
+                    });
+
+                    if (qText && optA && optB && ['A', 'B', 'C', 'D'].includes(correct)) {
+                        imported.push({
+                            id: `q-${Date.now()}-${idx}`,
+                            question: qText,
+                            options: { A: optA, B: optB, C: optC, D: optD },
+                            correct: correct,
+                            explanation: expLines.join('\n').trim()
+                        });
+                    }
+                });
+            }
+
+            if (imported.length === 0) {
+                showToast("Could not detect valid questions. Check the format template.", "error");
+                announceToScreenReader("Could not detect valid questions. Check the format template.", "assertive", 120);
+                return;
+            }
+
+            const mode = document.querySelector('input[name="importMode"]:checked').value;
+            if (mode === 'replace') {
+                questions = imported;
+                userAnswers = {};
+                currentIndex = 0;
+            } else {
+                questions = [...questions, ...imported];
+            }
+
+            activeQuestions = [...questions];
+            saveQuestionsToStorage();
+            document.getElementById('bulk-input-area').value = '';
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            renderQuiz({ focusTarget: 'none' });
+            renderQuestionListInModal();
+            showToast(`Successfully imported ${imported.length} question(s)!`, "success");
+            announceToScreenReader(`Successfully imported ${imported.length} questions. Total bank size is now ${questions.length}.`, "polite", 120);
+        }
+
+        function addSingleQuestion() {
+            const qText = document.getElementById('single-q-text').value.trim();
+            const optA = document.getElementById('single-opt-a').value.trim();
+            const optB = document.getElementById('single-opt-b').value.trim();
+            const optC = document.getElementById('single-opt-c').value.trim();
+            const optD = document.getElementById('single-opt-d').value.trim();
+            const correct = document.getElementById('single-correct').value;
+            const explanation = document.getElementById('single-explanation').value.trim();
+
+            if (!qText || !optA || !optB) {
+                showToast("Please enter a question and at least Options A and B.", "error");
+                announceToScreenReader("Please enter a question and at least Options A and B.", "assertive", 120);
+                return;
+            }
+
+            const newQ = {
+                id: `q-${Date.now()}`,
+                question: qText,
+                options: { A: optA, B: optB, C: optC, D: optD },
+                correct: correct,
+                explanation: explanation
+            };
+
+            questions.push(newQ);
+            activeQuestions = [...questions];
+            saveQuestionsToStorage();
+
+            // Clear form
+            document.getElementById('single-q-text').value = '';
+            document.getElementById('single-opt-a').value = '';
+            document.getElementById('single-opt-b').value = '';
+            document.getElementById('single-opt-c').value = '';
+            document.getElementById('single-opt-d').value = '';
+            document.getElementById('single-explanation').value = '';
+
+            currentIndex = activeQuestions.length - 1;
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            renderQuiz({ focusTarget: 'none' });
+            showToast("Question added to your bank!", "success");
+            announceToScreenReader(`Question added to bank. Total questions: ${questions.length}.`, "polite", 120);
+        }
+
+        function renderQuestionListInModal() {
+            const container = document.getElementById('question-list-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const row = document.createElement('div');
+                row.className = "p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3";
+                row.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold text-xs">Q${idx + 1}</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-xs">Ans: ${q.correct}</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-800 truncate">${escapeHTML(q.question)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="jumpFromModal(${idx})" title="Go to Question ${idx + 1}" aria-label="View Question ${idx + 1}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">
+                            View
+                        </button>
+                        <button type="button" onclick="deleteQuestion(${idx})" title="Delete Question ${idx + 1}" aria-label="Delete Question ${idx + 1}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 transition">
+                            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function jumpFromModal(idx) {
+            activeQuestions = [...questions];
+            currentIndex = idx;
+            document.getElementById('manage-modal').classList.add('hidden');
+            cancelResetSample();
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            const q = activeQuestions[currentIndex];
+            renderQuiz({
+                focusTarget: 'question',
+                announceMessage: `Jumped to Question ${currentIndex + 1} of ${activeQuestions.length}: ${q.question}`,
+                announcePriority: 'polite'
+            });
+        }
+
+        function deleteQuestion(idx) {
+            if (questions.length <= 1) {
+                showToast("You must keep at least 1 question in the bank.", "error");
+                announceToScreenReader("You must keep at least 1 question in the bank.", "assertive", 120);
+                return;
+            }
+            const removed = questions.splice(idx, 1)[0];
+            delete userAnswers[removed.id];
+            activeQuestions = [...questions];
+            if (currentIndex >= activeQuestions.length) {
+                currentIndex = Math.max(0, activeQuestions.length - 1);
+            }
+            saveQuestionsToStorage();
+            renderQuestionListInModal();
+            renderQuiz({ focusTarget: 'none' });
+            showToast("Question deleted.", "info");
+            announceToScreenReader(`Question deleted. ${questions.length} questions remaining.`, "polite", 120);
+        }
+
+        function exportQuestionsJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `comptia_core2_lesson1_${questions.length}_questions.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Backup JSON downloaded!", "success");
+            announceToScreenReader("Backup JSON file downloaded.", "polite", 120);
+        }
+
+        function confirmResetSample() {
+            document.getElementById('reset-confirm-box').classList.remove('hidden');
+            focusWithoutScroll(document.getElementById('confirm-reset-yes-btn'));
+        }
+
+        function cancelResetSample() {
+            document.getElementById('reset-confirm-box').classList.add('hidden');
+        }
+
+        function executeResetSample() {
+            questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+            activeQuestions = [...questions];
+            userAnswers = {};
+            currentIndex = 0;
+            saveQuestionsToStorage();
+            cancelResetSample();
+            renderQuestionListInModal();
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            renderQuiz({ focusTarget: 'none' });
+            showToast("Restored all 10 CompTIA Core 2 Lesson 1 questions.", "info");
+            announceToScreenReader("Restored all 10 default CompTIA Core 2 Lesson 1 questions.", "polite", 120);
+        }
+
+        // ==========================================
+        // 9. UTILITIES & TOAST NOTIFICATIONS
+        // ==========================================
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let colors = "bg-slate-800 text-white";
+            let icon = "fa-circle-info";
+            if (type === 'success') {
+                colors = "bg-emerald-600 text-white";
+                icon = "fa-circle-check";
+            } else if (type === 'error') {
+                colors = "bg-rose-600 text-white";
+                icon = "fa-circle-exclamation";
+            }
+
+            toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i><span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Start Application on Load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
